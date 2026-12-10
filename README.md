@@ -1,4 +1,4 @@
-# The Slow Room
+# A Lo-Fi Jazz Experiment
 
 **Live:** https://midnightbobarun.github.io/lofi-jazz-experiment/
 
@@ -41,8 +41,8 @@ project pages work without editing config.
    ```bash
    git init -b main
    git add .
-   git commit -m "The Slow Room: procedural lo-fi jazz site"
-   gh repo create the-slow-room --public --source=. --remote=origin --push
+   git commit -m "A Lo-Fi Jazz Experiment: procedural lo-fi jazz site"
+   gh repo create lofi-jazz-experiment --public --source=. --remote=origin --push
    ```
 
 3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
