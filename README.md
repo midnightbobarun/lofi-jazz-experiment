@@ -26,6 +26,30 @@ npm run preview   # serve the production build
 - `src/styles.css` — the paper, espresso, rust, and sage visual system.
 - `public/procedural-lofi-jazz.md` — the source report, downloadable from the footer.
 
+## Deploy to GitHub Pages
+
+This repo includes `.github/workflows/deploy.yml`, which builds and publishes the site on
+every push to `main`. It also sets Vite's base path to `/<repo-name>/` automatically, so
+project pages work without editing config.
+
+1. Create a repository on GitHub. Public is simplest — Pages from a private repo needs a
+   paid GitHub plan.
+2. From this folder:
+
+   ```bash
+   git init -b main
+   git add .
+   git commit -m "The Slow Room: procedural lo-fi jazz site"
+   gh repo create the-slow-room --public --source=. --remote=origin --push
+   ```
+
+3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. The workflow runs on that first push (or **Actions → Deploy to GitHub Pages → Run
+   workflow**). The site appears at `https://<your-user>.github.io/<repo>/`.
+
+Other static hosts — Netlify, Vercel, Cloudflare Pages — also work: build command
+`npm run build`, output directory `dist`, no base path needed.
+
 ## The short answer
 
 The architecture is genre-agnostic; the sound is not. The same scheduler, theory
