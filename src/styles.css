@@ -257,6 +257,19 @@ code,
   right: 0;
 }
 
+.site-nav .nav-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: var(--rust-deep);
+}
+
+.site-nav .nav-github svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -3205,6 +3218,12 @@ body.js-ready [data-reveal].is-inview {
 }
 
 /* Responsive */
+@media (min-width: 931px) and (max-width: 1130px) {
+  .site-nav .nav-github span {
+    display: none;
+  }
+}
+
 @media (max-width: 1130px) {
   .site-nav {
     gap: 1.1rem;
@@ -3398,6 +3417,14 @@ body.js-ready [data-reveal].is-inview {
 @media (max-width: 680px) {
   :root {
     --gutter: 1.1rem;
+  }
+
+  .site-nav {
+    gap: 1.1rem;
+  }
+
+  .site-nav .nav-github span {
+    display: none;
   }
 
   .site-header {
@@ -3642,6 +3669,24 @@ body.js-ready [data-reveal].is-inview {
     bottom: 82px;
     max-width: calc(100vw - 32px);
     text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-nav {
+    gap: 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.74rem;
+  }
+
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
   }
 }
 

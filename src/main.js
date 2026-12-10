@@ -703,7 +703,7 @@ function bindEvents() {
   );
   heroObserver.observe($('.hero'));
 
-  const links = $$('.site-nav a');
+  const links = $$('.site-nav a[href^="#"]');
   const sections = links
     .map((link) => ({ link, section: $(link.getAttribute('href')) }))
     .filter((item) => item.section);
