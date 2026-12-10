@@ -52,6 +52,10 @@ project pages work without editing config.
 Other static hosts — Netlify, Vercel, Cloudflare Pages — also work: build command
 `npm run build`, output directory `dist`, no base path needed.
 
+## License
+
+MIT © 2026 James. See [LICENSE](LICENSE).
+
 ## The short answer
 
 The architecture is genre-agnostic; the sound is not. The same scheduler, theory
