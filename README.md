@@ -2,20 +2,19 @@
 
 **Live:** https://midnightbobarun.github.io/lofi-jazz-experiment/
 
-An interactive companion to *Procedural Lo-Fi Jazz*: a coffeehouse-styled single page that
-explains, demonstrates, and lets you play the report's methods. Everything you hear is
-synthesized in the browser with the Web Audio API — no samples, no recordings.
+This project started out as a way to add music (specifically, lo-fi jazz) to a game that
+I was working on as a side project. I had seen other people on social media say that they 
+had gotten Claude, or their other AI agents of choice, to procedurally generate music for 
+their games and tech demos, and I wanted to try the same thing. There was a lot of trial and error involved. I'm still not satisfied with how it turned out. Still, if only to save time 
+when working on other projects, I wanted to write down the progress that I had made after 
+all that trial and error, and eventually that because this separate repo.
 
-## Run it
+I also wound up making a website for it (the one linked above), if only to make it easier
+for people to hear what I'm talking about. The music here wasn't recorded, and there are
+no audio files. Everything is just procedurally generated via code and some music theory.
 
-```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # static build in dist/
-npm run preview   # serve the production build
-npm test          # generator determinism and arrangement checks
-npm run test:browser  # Web Audio smoke test (needs Google Chrome)
-```
+All music theory is just mathematics anyway, so in theory it should be easy to break
+down into code. 
 
 ## What's inside
 
@@ -29,41 +28,14 @@ npm run test:browser  # Web Audio smoke test (needs Google Chrome)
   canvas visualizer, reveal animations.
 - `src/styles.css` — the paper, espresso, rust, and sage visual system.
 - `public/procedural-lofi-jazz.md` — the source report, downloadable from the footer.
+  Pass this into an AI agent and ask it to learn the contents and it should make it
+  much easier to add procedural music generation to your own projects. 
 - `scripts/smoke-browser.mjs` — boots the app in Chrome, counts real Web Audio nodes, and
   plays every genre.
 
-## Deploy to GitHub Pages
-
-This repo includes `.github/workflows/deploy.yml`, which builds and publishes the site on
-every push to `main`. It also sets Vite's base path to `/<repo-name>/` automatically, so
-project pages work without editing config.
-
-1. Create a repository on GitHub. Public is simplest — Pages from a private repo needs a
-   paid GitHub plan.
-2. From this folder:
-
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "A Lo-Fi Jazz Experiment: procedural lo-fi jazz site"
-   gh repo create lofi-jazz-experiment --public --source=. --remote=origin --push
-   ```
-
-3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. The workflow runs on that first push (or **Actions → Deploy to GitHub Pages → Run
-   workflow**). The site appears at `https://<your-user>.github.io/<repo>/`.
-
-Other static hosts — Netlify, Vercel, Cloudflare Pages — also work: build command
-`npm run build`, output directory `dist`, no base path needed.
-
 ## License
 
-MIT © 2026 James. See [LICENSE](LICENSE).
+MIT © 2026 @midnightbobarun
+See [LICENSE](LICENSE).
 
-## The short answer
 
-The architecture is genre-agnostic; the sound is not. The same scheduler, theory
-constraints, seeded RNG, and synthesizer contract can drive other styles, but each genre
-needs its own authored loops, voicings, hooks, instruments, mix, and listening tests.
-The genre lab demonstrates exactly that: four styles on one skeleton, each wearing its
-own authored suit.
