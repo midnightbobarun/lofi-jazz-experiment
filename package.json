@@ -1,0 +1,19 @@
+{
+  "name": "slow-room",
+  "version": "1.0.0",
+  "description": "An interactive companion to Procedural Lo-Fi Jazz",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
