@@ -14,6 +14,7 @@ npm run dev       # http://localhost:5173
 npm run build     # static build in dist/
 npm run preview   # serve the production build
 npm test          # generator determinism and arrangement checks
+npm run test:browser  # Web Audio smoke test (needs Google Chrome)
 ```
 
 ## What's inside
@@ -28,6 +29,8 @@ npm test          # generator determinism and arrangement checks
   canvas visualizer, reveal animations.
 - `src/styles.css` — the paper, espresso, rust, and sage visual system.
 - `public/procedural-lofi-jazz.md` — the source report, downloadable from the footer.
+- `scripts/smoke-browser.mjs` — boots the app in Chrome, counts real Web Audio nodes, and
+  plays every genre.
 
 ## Deploy to GitHub Pages
 

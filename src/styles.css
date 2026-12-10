@@ -3238,8 +3238,39 @@ body.js-ready [data-reveal].is-inview {
 }
 
 @media (max-width: 930px) {
+  html {
+    scroll-padding-top: 118px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0;
+    padding-top: 0.6rem;
+    padding-bottom: 0.3rem;
+  }
+
   .site-nav {
+    display: flex;
+    order: 3;
+    flex: 1 0 100%;
+    gap: 1.35rem;
+    margin-top: 0.4rem;
+    padding: 0.48rem 0 0.3rem;
+    overflow-x: auto;
+    border-top: 1px solid var(--line);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-nav::-webkit-scrollbar {
     display: none;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    padding: 0.2rem 0;
+    font-size: 0.78rem;
   }
 
   .hero {
