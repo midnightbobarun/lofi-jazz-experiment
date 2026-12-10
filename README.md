@@ -13,6 +13,7 @@ npm install
 npm run dev       # http://localhost:5173
 npm run build     # static build in dist/
 npm run preview   # serve the production build
+npm test          # generator determinism and arrangement checks
 ```
 
 ## What's inside

@@ -581,6 +581,8 @@ export class AudioEngine extends EventTarget {
 
   async play(genreId, seed, options = {}) {
     await this.ensure();
+    this._teardownPreview(this.preview);
+    this.preview = null;
     this.stop({ silent: true });
     this.lowpass.frequency.setTargetAtTime(
       { lofi: 7200, ambient: 8800, bossa: 10200, synthwave: 11500 }[genreId] ?? 7600,
@@ -785,6 +787,9 @@ export class AudioEngine extends EventTarget {
 
   async _previewChannel(duration = 3) {
     await this.ensure();
+    // Only one audition at a time; clicking around should not layer takes.
+    this._teardownPreview(this.preview);
+    this.preview = null;
     this._duck(duration);
     const gain = this.ctx.createGain();
     const panner = this.ctx.createStereoPanner();
@@ -795,15 +800,12 @@ export class AudioEngine extends EventTarget {
     send.gain.value = 0.22;
     panner.connect(send);
     send.connect(this.reverb);
-    window.setTimeout(() => {
-      try {
-        gain.disconnect();
-        panner.disconnect();
-        send.disconnect();
-      } catch {
-        // no-op
-      }
+    const preview = { gain, panner, send, timer: null };
+    preview.timer = window.setTimeout(() => {
+      this._teardownPreview(preview);
+      if (this.preview === preview) this.preview = null;
     }, (duration + 1.5) * 1000);
+    this.preview = preview;
     return { gain, panner, send };
   }
 
@@ -813,12 +815,34 @@ export class AudioEngine extends EventTarget {
     const now = this.ctx.currentTime;
     gain.cancelScheduledValues(now);
     gain.setTargetAtTime(0.15, now, 0.06);
-    window.setTimeout(() => {
+    window.clearTimeout(this._unduckTimer);
+    this._unduckTimer = window.setTimeout(() => {
       if (!this.session) return;
       const t = this.ctx.currentTime;
       this.session.gain.gain.cancelScheduledValues(t);
       this.session.gain.gain.setTargetAtTime(0.92, t, 0.18);
     }, Math.max(400, seconds * 1000));
+  }
+
+  _teardownPreview(preview) {
+    if (!preview) return;
+    window.clearTimeout(preview.timer);
+    try {
+      const now = this.ctx.currentTime;
+      preview.gain.gain.cancelScheduledValues(now);
+      preview.gain.gain.setTargetAtTime(0.0001, now, 0.03);
+    } catch {
+      // Context may already be gone.
+    }
+    window.setTimeout(() => {
+      for (const node of [preview.gain, preview.panner, preview.send]) {
+        try {
+          node.disconnect();
+        } catch {
+          // no-op
+        }
+      }
+    }, 220);
   }
 
   async previewInstrument(id, genreId = 'lofi') {

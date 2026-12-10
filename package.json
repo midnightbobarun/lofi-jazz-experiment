@@ -1,8 +1,9 @@
 {
   "name": "a-lofi-jazz-experiment",
   "version": "1.0.0",
+  "private": true,
   "description": "An interactive companion to Procedural Lo-Fi Jazz",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,7 +13,6 @@
   "keywords": [],
   "author": "",
   "license": "MIT",
-  "type": "module",
   "devDependencies": {
     "vite": "^8.4.2"
   }

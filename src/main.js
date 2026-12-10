@@ -445,6 +445,8 @@ function updateMiniVisibility() {
   const show = state.hasAudio && state.heroOutOfView;
   mini.classList.toggle('is-visible', show);
   mini.setAttribute('aria-hidden', String(!show));
+  // Keep the hidden player out of the tab order and accessibility tree.
+  mini.inert = !show;
 }
 
 async function startPlayback({ genreId = state.genreId, seed = state.seed, quiet = false } = {}) {
@@ -709,7 +711,12 @@ function bindEvents() {
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        links.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`));
+        links.forEach((link) => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.classList.toggle('is-active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
       });
     },
     { rootMargin: '-30% 0px -58% 0px', threshold: 0 },
