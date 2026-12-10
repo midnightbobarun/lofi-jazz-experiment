@@ -1,5 +1,7 @@
 # The Slow Room
 
+**Live:** https://midnightbobarun.github.io/lofi-jazz-experiment/
+
 An interactive companion to *Procedural Lo-Fi Jazz*: a coffeehouse-styled single page that
 explains, demonstrates, and lets you play the report's methods. Everything you hear is
 synthesized in the browser with the Web Audio API — no samples, no recordings.
